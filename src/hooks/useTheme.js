@@ -12,16 +12,6 @@ export default function useTheme() {
     if (meta) meta.setAttribute("content", theme === "light" ? "#f7f7fb" : "#0e0e13");
   }, [theme]);
 
-  // Follow the system theme until the visitor picks one explicitly.
-  useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: light)");
-    const onChange = (e) => {
-      if (!localStorage.getItem("theme")) setTheme(e.matches ? "light" : "dark");
-    };
-    media.addEventListener("change", onChange);
-    return () => media.removeEventListener("change", onChange);
-  }, []);
-
   const toggleTheme = useCallback(() => {
     const next = theme === "dark" ? "light" : "dark";
     try {
