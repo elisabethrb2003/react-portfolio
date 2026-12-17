@@ -1,0 +1,42 @@
+import React from "react";
+import styles from "./About.module.css";
+import about1 from "../../assets/about1.png";
+
+const About = () => {
+  return (
+    <section className={styles.container} id="about">
+      <h2 className={styles.title}>About</h2>
+      <div className={styles.content}>
+        <ul className={styles.aboutItems}>
+          <li className={styles.aboutItem}>
+            <img src={about1} alt="cursor" />
+            <div className={styles.aboutItemText}>
+              <h3>About me</h3>
+              <p>
+                I'm a software development student with a strong interest in technology and building digital solutions. I enjoy exploring new tools, learning different technologies, and working on projects that allow me to put my knowledge into practice.
+                I'm currently developing my skills in software development, exploring different technologies and areas of programming, always looking for new challenges and opportunities to grow.
+              </p>
+            </div>
+          </li>
+          <li className={styles.aboutItem}>
+            <img src={about1} alt="cursor" />
+            <div className={styles.aboutItemText}>
+              <h3>Education & Training</h3>
+              <p>
+                I'm currently pursuing a Higher Vocational Degree in Multiplatform Application Development (DAM) at IOC (Institut Obert de Catalunya).
+
+Throughout my studies, I've been developing skills in programming, software development, databases, and web technologies.
+
+I've been working with technologies such as Java, JavaScript, TypeScript, Angular, React, HTML, CSS, and SQL, while continuously exploring new tools and improving my development skills.
+
+I'm looking forward to applying what I've learned in a professional environment, gaining practical experience, and continuing to grow as a developer.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  );
+};
+
+export default About;
