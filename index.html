@@ -11,11 +11,13 @@
     <meta name="theme-color" content="#0e0e13" />
     <title>Elisabeth Remeseiro · Portfolio</title>
     <script>
-      // Apply the saved theme (dark by default) before the first paint, to avoid a flash.
+      // Apply the saved (or system) theme before the first paint, to avoid a flash.
       (function () {
         var theme = "dark";
         try {
-          theme = localStorage.getItem("theme") === "light" ? "light" : "dark";
+          theme =
+            localStorage.getItem("theme") ||
+            (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
         } catch (e) {}
         document.documentElement.dataset.theme = theme;
       })();
