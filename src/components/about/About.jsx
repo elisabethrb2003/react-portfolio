@@ -1,42 +1,39 @@
 import styles from "./About.module.css";
-import { GraduationIcon, UserIcon } from "../icons/Icons";
-
-const ITEMS = [
-  {
-    icon: UserIcon,
-    title: "About me",
-    text: "I'm a software development student who loves technology and building digital solutions. I enjoy exploring new tools, learning different technologies and putting what I know into practice through real projects — always looking for new challenges and opportunities to grow.",
-  },
-  {
-    icon: GraduationIcon,
-    title: "Education & Training",
-    text: "Higher Vocational Degree in Multiplatform Application Development (DAM) at IOC – Institut Obert de Catalunya. I've been building skills in programming, databases and web technologies with Java, JavaScript, TypeScript, Angular, React, HTML, CSS and SQL, and I'm looking forward to applying them in a professional environment.",
-  },
-];
+import about1 from "../../assets/about1.png";
 
 const About = () => {
   return (
-    <section className="section" id="about">
-      <header data-reveal>
-        <span className="section-eyebrow">01 · About</span>
-        <h2 className="section-title">A little about me</h2>
-      </header>
-      <ul className={styles.grid}>
-        {ITEMS.map(({ icon: Icon, title, text }, i) => (
-          <li
-            key={title}
-            className={styles.card}
-            data-reveal
-            style={{ "--delay": `${i * 100}ms` }}
-          >
-            <span className={styles.icon}>
-              <Icon size={24} />
-            </span>
-            <h3>{title}</h3>
-            <p>{text}</p>
+    <section className={styles.container} id="about" data-reveal>
+      <h2 className={styles.title}>About</h2>
+      <div className={styles.content}>
+        <ul className={styles.aboutItems}>
+          <li className={styles.aboutItem}>
+            <img src={about1} alt="cursor" />
+            <div className={styles.aboutItemText}>
+              <h3>About me</h3>
+              <p>
+                I&apos;m a software development student with a strong interest in technology and building digital solutions. I enjoy exploring new tools, learning different technologies, and working on projects that allow me to put my knowledge into practice.
+                I&apos;m currently developing my skills in software development, exploring different technologies and areas of programming, always looking for new challenges and opportunities to grow.
+              </p>
+            </div>
           </li>
-        ))}
-      </ul>
+          <li className={styles.aboutItem}>
+            <img src={about1} alt="cursor" />
+            <div className={styles.aboutItemText}>
+              <h3>Education & Training</h3>
+              <p>
+                I&apos;m currently pursuing a Higher Vocational Degree in Multiplatform Application Development (DAM) at IOC (Institut Obert de Catalunya).
+
+Throughout my studies, I&apos;ve been developing skills in programming, software development, databases, and web technologies.
+
+I&apos;ve been working with technologies such as Java, JavaScript, TypeScript, Angular, React, HTML, CSS, and SQL, while continuously exploring new tools and improving my development skills.
+
+I&apos;m looking forward to applying what I&apos;ve learned in a professional environment, gaining practical experience, and continuing to grow as a developer.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
     </section>
   );
 };
