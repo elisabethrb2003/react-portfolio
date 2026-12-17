@@ -6,7 +6,6 @@ const Projects = () => {
   return (
     <section className="section" id="projects">
       <header data-reveal>
-        <span className="section-eyebrow">03 · Work</span>
         <h2 className="section-title">Projects</h2>
         <p className="section-lead">
           A selection of things I&apos;ve built while learning.

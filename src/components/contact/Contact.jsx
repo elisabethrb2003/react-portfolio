@@ -3,18 +3,16 @@ import { EMAIL, GITHUB, LINKEDIN } from "../../data/contact";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../icons/Icons";
 
 const LINKS = [
-  { icon: MailIcon, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { icon: MailIcon, value: EMAIL, href: `mailto:${EMAIL}` },
   {
     icon: LinkedInIcon,
-    label: "LinkedIn",
-    value: "elisabeth-remeseiro-blanch",
+    value: "linkedin.com/elisabeth-remeseiro-blanch",
     href: LINKEDIN,
     external: true,
   },
   {
     icon: GitHubIcon,
-    label: "GitHub",
-    value: "elisabethrb2003",
+    value: "github.com/elisabethrb2003",
     href: GITHUB,
     external: true,
   },
@@ -22,45 +20,33 @@ const LINKS = [
 
 const Contact = () => {
   return (
-    <>
-      <section className="section" id="contact">
-        <div className={styles.panel} data-reveal>
-          <span className="section-eyebrow">04 · Contact</span>
-          <h2 className="section-title">Let&apos;s get in touch</h2>
-          <p className={`section-lead ${styles.lead}`}>
-            Feel free to reach out — I&apos;m always happy to talk about new
-            projects, opportunities or anything tech.
-          </p>
-          <ul className={styles.links}>
-            {LINKS.map(({ icon: Icon, label, value, href, external }) => (
-              <li key={label}>
-                <a
-                  className={styles.link}
-                  href={href}
-                  {...(external && { target: "_blank", rel: "noreferrer" })}
-                >
-                  <span className={styles.icon}>
-                    <Icon size={22} />
-                  </span>
-                  <span className={styles.text}>
-                    <span className={styles.label}>{label}</span>
-                    <span className={styles.value}>
-                      {/* Allow a line break after "@" on narrow screens */}
-                      {value.split("@").map((part, i) =>
-                        i === 0 ? part : <span key={i}>@<wbr />{part}</span>
-                      )}
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+    <footer id="contact" className={styles.footer}>
+      <div className={styles.inner} data-reveal>
+        <div className={styles.text}>
+          <h2>Contact</h2>
+          <p>Feel free to reach out!</p>
         </div>
-      </section>
-      <footer className={styles.footer}>
+        <ul className={styles.links}>
+          {LINKS.map(({ icon: Icon, value, href, external }) => (
+            <li key={href}>
+              <a
+                className={styles.link}
+                href={href}
+                {...(external && { target: "_blank", rel: "noreferrer" })}
+              >
+                <span className={styles.icon}>
+                  <Icon size={22} />
+                </span>
+                <span className={styles.value}>{value}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className={styles.copy}>
         © {new Date().getFullYear()} Elisabeth Remeseiro · Built with React & Vite
-      </footer>
-    </>
+      </p>
+    </footer>
   );
 };
 

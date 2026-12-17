@@ -38,30 +38,8 @@
   align-items: flex-start;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--accent-soft);
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 var(--glow);
-  animation: pulse 2.4s infinite;
-}
-
 .title {
-  margin: 22px 0 10px;
+  margin: 0 0 10px;
   font-size: clamp(2.6rem, 6.5vw, 4.5rem);
   font-weight: 800;
   line-height: 1.05;
@@ -107,13 +85,42 @@
   width: min(100%, 380px);
 }
 
-.photoWrap::before {
+.photoWrap::before,
+.photoWrap::after {
   content: "";
   position: absolute;
-  inset: -12%;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--glow), transparent 68%);
   z-index: -1;
+  pointer-events: none;
+}
+
+/* Soft coloured light coming from behind the photo */
+.photoWrap::before {
+  inset: -14%;
+  background: radial-gradient(
+    circle,
+    var(--accent) 0%,
+    var(--accent-2) 38%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  opacity: 0.55;
+  animation: glow 6s ease-in-out infinite;
+}
+
+.photoWrap::after {
+  inset: 4%;
+  background: conic-gradient(
+    from 0deg,
+    var(--accent),
+    var(--accent-2),
+    var(--accent),
+    var(--accent-2),
+    var(--accent)
+  );
+  filter: blur(28px);
+  opacity: 0.6;
+  animation: spin 14s linear infinite;
 }
 
 .photo {
@@ -122,8 +129,25 @@
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  box-shadow: 0 0 0 6px var(--bg), 0 0 0 8px var(--accent), var(--shadow);
   animation: floating 6s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes floating {
@@ -136,17 +160,6 @@
   }
 }
 
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 var(--glow);
-  }
-  70% {
-    box-shadow: 0 0 0 10px transparent;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
 
 @media (max-width: 830px) {
   .hero {

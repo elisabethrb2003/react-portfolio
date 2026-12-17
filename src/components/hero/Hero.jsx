@@ -14,10 +14,6 @@ const Hero = () => {
       <div className={styles.blob} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.content}>
-          <span className={styles.badge} data-reveal>
-            <span className={styles.dot} />
-            DAM student · IOC
-          </span>
           <h1 className={styles.title} data-reveal style={{ "--delay": "80ms" }}>
             Hi, I&apos;m <span>Elisabeth</span>
           </h1>

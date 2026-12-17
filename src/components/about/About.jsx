@@ -1,5 +1,5 @@
 import styles from "./About.module.css";
-import about1 from "../../assets/about1.png";
+import { GraduationIcon, UserIcon } from "../icons/Icons";
 
 const About = () => {
   return (
@@ -8,7 +8,9 @@ const About = () => {
       <div className={styles.content}>
         <ul className={styles.aboutItems}>
           <li className={styles.aboutItem}>
-            <img src={about1} alt="cursor" />
+            <span className={styles.icon}>
+              <UserIcon size={28} />
+            </span>
             <div className={styles.aboutItemText}>
               <h3>About me</h3>
               <p>
@@ -18,7 +20,9 @@ const About = () => {
             </div>
           </li>
           <li className={styles.aboutItem}>
-            <img src={about1} alt="cursor" />
+            <span className={styles.icon}>
+              <GraduationIcon size={28} />
+            </span>
             <div className={styles.aboutItemText}>
               <h3>Education & Training</h3>
               <p>

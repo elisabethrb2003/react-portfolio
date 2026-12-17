@@ -35,7 +35,7 @@
   --accent-text: #5a37e8;
   --accent-soft: rgba(106, 72, 245, 0.1);
   --on-accent: #ffffff;
-  --icon-tile: #f3f2f8;
+  --icon-tile: #ffffff;
   --nav-bg: rgba(247, 247, 251, 0.78);
   --glow: rgba(106, 72, 245, 0.25);
   --about-hover: rgba(106, 72, 245, 0.16);
@@ -99,16 +99,6 @@ a {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: clamp(64px, 10vw, 112px) var(--gutter) 0;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-bottom: 10px;
 }
 
 .section-title {
