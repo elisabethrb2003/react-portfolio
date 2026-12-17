@@ -4,7 +4,6 @@
     "imageSrc": "projects/meower.png",
     "description": "A web platform for creating user profiles, connecting with friends, and sharing posts.",
     "skills": ["React", "MongoDB", "Node.js"],
-    "demo": "",
     "source": "https://github.com/nds-fsd/twitter"
   },
   {
@@ -12,15 +11,13 @@
     "imageSrc": "projects/refugiocanblanch.png",
     "description": "A multilingual landing page for a refuge house. Powered by Astro, you can enjoy the web in English, Spanish, and French.",
     "skills": ["Astro"],
-    "demo": "https://www.refugiocanblanch.com",
     "source": "https://github.com/elisabethrb2003/refugiocanblanch"
   },
   {
     "title": "Weather App",
     "imageSrc": "projects/weatherapp.png",
-    "description": "A React weather app fetches data from an API, letting users check Spain's city conditions with a search bar.",
+    "description": "A React weather app that fetches data from an API, letting users check conditions in Spanish cities with a search bar.",
     "skills": ["React", "API"],
-    "demo": "",
     "source": ""
   }
 ]

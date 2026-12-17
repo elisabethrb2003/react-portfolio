@@ -1,37 +1,66 @@
-import React from "react";
 import styles from "./Contact.module.css";
-import email from "../../assets/email.png";
-import linkedin from "../../assets/linkedin.png";
-import github from "../../assets/github.png";
+import { EMAIL, GITHUB, LINKEDIN } from "../../data/contact";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "../icons/Icons";
+
+const LINKS = [
+  { icon: MailIcon, label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  {
+    icon: LinkedInIcon,
+    label: "LinkedIn",
+    value: "elisabeth-remeseiro-blanch",
+    href: LINKEDIN,
+    external: true,
+  },
+  {
+    icon: GitHubIcon,
+    label: "GitHub",
+    value: "elisabethrb2003",
+    href: GITHUB,
+    external: true,
+  },
+];
 
 const Contact = () => {
   return (
-    <footer id="contact" className={styles.container}>
-      <div className={styles.text}>
-        <h2>Contact</h2>
-        <p>Feel free to reach out!</p>
-      </div>
-      <ul className={styles.links}>
-        <li className={styles.link}>
-          <img src={email} alt="email" />
-          <a href="mailto:elisabethremeseiro@gmail.com">
-            elisabethremeseiro@gmail.com
-          </a>
-        </li>
-        <li className={styles.link}>
-          <img src={linkedin} alt="linkedin" />
-          <a href="https://www.linkedin.com/in/elisabeth-remeseiro-blanch-704005211/">
-            linkedin.com/elisabeth-remeseiro-blanch
-          </a>
-        </li>
-        <li className={styles.link}>
-          <img src={github} alt="github" />
-          <a href="https://github.com/elisabethrb2003">
-            github.com/elisabethrb2003
-          </a>
-        </li>
-      </ul>
-    </footer>
+    <>
+      <section className="section" id="contact">
+        <div className={styles.panel} data-reveal>
+          <span className="section-eyebrow">04 · Contact</span>
+          <h2 className="section-title">Let&apos;s get in touch</h2>
+          <p className={`section-lead ${styles.lead}`}>
+            Feel free to reach out — I&apos;m always happy to talk about new
+            projects, opportunities or anything tech.
+          </p>
+          <ul className={styles.links}>
+            {LINKS.map(({ icon: Icon, label, value, href, external }) => (
+              <li key={label}>
+                <a
+                  className={styles.link}
+                  href={href}
+                  {...(external && { target: "_blank", rel: "noreferrer" })}
+                >
+                  <span className={styles.icon}>
+                    <Icon size={22} />
+                  </span>
+                  <span className={styles.text}>
+                    <span className={styles.label}>{label}</span>
+                    <span className={styles.value}>
+                      {/* Allow a line break after "@" on narrow screens */}
+                      {value.split("@").map((part, i) =>
+                        i === 0 ? part : <span key={i}>@<wbr />{part}</span>
+                      )}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <footer className={styles.footer}>
+        © {new Date().getFullYear()} Elisabeth Remeseiro · Built with React & Vite
+      </footer>
+    </>
   );
 };
 

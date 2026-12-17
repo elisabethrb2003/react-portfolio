@@ -1,32 +1,51 @@
-import React from "react";
 import styles from "./ProjectCard.module.css";
+import { ArrowUpRightIcon, GitHubIcon } from "../icons/Icons";
+
+const getImageUrl = (path) =>
+  new URL(`../../assets/${path}`, import.meta.url).href;
 
 const ProjectCard = ({
   project: { title, imageSrc, description, skills, source },
+  index = 0,
 }) => {
-  const getImageUrl = (path) => {
-    return new URL(`../../assets/${path}`, import.meta.url).href;
-  };
   return (
-    <div className={styles.container}>
-      <img src={getImageUrl(imageSrc)} alt={title} className={styles.image} />
-      <h3 className={styles.title}>{title}</h3>
-      <p className={styles.description}>{description}</p>
-      <ul className={styles.skills}>
-        {skills.map((skill, id) => {
-          return (
-            <li className={styles.skill} key={id}>
+    <article
+      className={styles.card}
+      data-reveal
+      style={{ "--delay": `${index * 100}ms` }}
+    >
+      <div className={styles.imageWrap}>
+        <img
+          src={getImageUrl(imageSrc)}
+          alt={`Screenshot of ${title}`}
+          className={styles.image}
+          loading="lazy"
+        />
+      </div>
+      <div className={styles.body}>
+        <h3 className={styles.title}>{title}</h3>
+        <p className={styles.description}>{description}</p>
+        <ul className={styles.tags} aria-label="Technologies used">
+          {skills.map((skill) => (
+            <li key={skill} className={styles.tag}>
               {skill}
             </li>
-          );
-        })}
-      </ul>
-      <div className={styles.links}>
-        <a className={styles.link} href={source}>
-          Source
-        </a>
+          ))}
+        </ul>
+        {source && (
+          <a
+            className={styles.link}
+            href={source}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <GitHubIcon size={18} />
+            Source code
+            <ArrowUpRightIcon size={16} className={styles.arrow} />
+          </a>
+        )}
       </div>
-    </div>
+    </article>
   );
 };
 
